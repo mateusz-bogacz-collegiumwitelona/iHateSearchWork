@@ -7,10 +7,10 @@ export class AppService {
     return 'Hello World!';
   }
 
-  return(request: AppDtoRequest) : AppDtoResponse {
+  return(request: AppDtoRequest): AppDtoResponse {
     return {
       message: `Hello ${request.title}`,
-      result: request.numberA + request.numberB
+      result: request.numberA + request.numberB,
     };
   }
 }
