@@ -1,7 +1,11 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { UserRepository } from '../user/user.repository.js';
 import { PasswordHasher, TokenService } from '@nestjs/authentication';
-import { SignInRequest, SignInResponse } from './auth.dto.js';
+import {
+  SignInRequest,
+  SignInResponse,
+  TokenPairResponse,
+} from './auth.dto.js';
 
 @Injectable()
 export class AuthService {
@@ -31,7 +35,18 @@ export class AuthService {
 
     return {
       accessToken: accessToken.accessToken,
+      refreshToken: accessToken.refreshToken,
       user: credentials.user,
+    };
+  }
+
+  async refresh(refreshToken: string): Promise<TokenPairResponse> {
+    const token = await this._tokenService.refresh(refreshToken);
+    if (!token) throw new UnauthorizedException('Invalid refresh token');
+
+    return {
+      accessToken: token.accessToken,
+      refreshToken: token.refreshToken,
     };
   }
 }

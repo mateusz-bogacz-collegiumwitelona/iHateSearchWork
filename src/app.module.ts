@@ -28,6 +28,6 @@ import { AuthModule } from './auth/auth.module.js';
     }),
     DatabaseModule,
     AuthModule,
-  ]
+  ],
 })
 export class AppModule {}

@@ -9,7 +9,13 @@ import {
 } from '@nestjs/common';
 import { AuthenticationContext, Public } from '@nestjs/authentication';
 import { AuthService } from './auth.service.js';
-import { AuthUserResponse, SignInRequest, SignInResponse } from './auth.dto.js';
+import {
+  AuthUserResponse,
+  RefreshTokenRequest,
+  SignInRequest,
+  SignInResponse,
+  TokenPairResponse,
+} from './auth.dto.js';
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -68,6 +74,27 @@ export class AuthController {
       id: user.id,
       username: user.username,
       email: user.email,
-    }
+    };
+  }
+
+  @Public()
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Refresh access token',
+    description:
+      'Issues a new access and refresh token pair using a valid refresh token',
+  })
+  @ApiOkResponse({
+    type: TokenPairResponse,
+    description: 'New token pair issued',
+  })
+  @ApiUnauthorizedResponse({
+    description: 'Invalid, expired, or revoked refresh token',
+  })
+  async refresh(
+    @Body() request: RefreshTokenRequest,
+  ): Promise<TokenPairResponse> {
+    return this._authService.refresh(request.refreshToken);
   }
 }

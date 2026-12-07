@@ -6,9 +6,7 @@ import { ZodPipe } from './common/pipes/zod.pipe.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.useGlobalPipes(
-    new ZodPipe()
-  );
+  app.useGlobalPipes(new ZodPipe());
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('I hate search work')
