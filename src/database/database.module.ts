@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { User, UserSchema } from '../user/schemas/user.schema.js';
+import { User, UserSchema } from '../user/user.schema.js';
 import {
   JobOffer,
   JobOfferSchema,

@@ -1,6 +1,6 @@
 import { Injectable, Logger, OnApplicationBootstrap } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { User, UserDocument } from '../user/schemas/user.schema.js';
+import { User, UserDocument } from '../user/user.schema.js';
 import { Model } from 'mongoose';
 import {
   JobOffer,

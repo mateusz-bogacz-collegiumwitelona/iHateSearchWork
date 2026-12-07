@@ -2,9 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthenticationModule } from '@nestjs/authentication';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/database.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -28,8 +27,7 @@ import { DatabaseModule } from './database/database.module.js';
       allowInMemoryStorage: true,
     }),
     DatabaseModule,
-  ],
-  controllers: [AppController],
-  providers: [AppService],
+    AuthModule,
+  ]
 })
 export class AppModule {}
