@@ -1,23 +1,30 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpStatus,
   Post,
+  UnauthorizedException,
 } from '@nestjs/common';
-import { Public } from '@nestjs/authentication';
+import { AuthenticationContext, Public } from '@nestjs/authentication';
 import { AuthService } from './auth.service.js';
-import { SignInRequest, SignInResponse } from './auth.dto.js';
+import { AuthUserResponse, SignInRequest, SignInResponse } from './auth.dto.js';
 import {
   ApiBadRequestResponse,
+  ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
+import { AuthUser } from '../user/user.repository.js';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly _authService: AuthService) {}
+  constructor(
+    private readonly _authService: AuthService,
+    private readonly _authContext: AuthenticationContext<AuthUser>,
+  ) {}
 
   @Public()
   @Post('login')
@@ -36,7 +43,31 @@ export class AuthController {
   @ApiBadRequestResponse({
     description: 'Invalid request body (Zod)',
   })
-  async login(@Body() request: SignInRequest) : Promise<SignInResponse> {
+  async login(@Body() request: SignInRequest): Promise<SignInResponse> {
     return this._authService.login(request);
+  }
+
+  @Get('me')
+  @HttpCode(HttpStatus.OK)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Get current user',
+    description: 'Get current user from jwt token',
+  })
+  @ApiOkResponse({
+    type: AuthUserResponse,
+    description: 'Current user',
+  })
+  @ApiUnauthorizedResponse({
+    description: 'Missing or invalid JWT token',
+  })
+  async me(): Promise<AuthUserResponse> {
+    const user = this._authContext.user;
+    if (!user) throw new UnauthorizedException('User not authenticated');
+    return {
+      id: user.id,
+      username: user.username,
+      email: user.email,
+    }
   }
 }

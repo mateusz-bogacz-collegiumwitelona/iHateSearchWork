@@ -13,6 +13,7 @@ async function bootstrap() {
   const swaggerConfig = new DocumentBuilder()
     .setTitle('I hate search work')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
 
   const swaggerFactory = () => SwaggerModule.createDocument(app, swaggerConfig);

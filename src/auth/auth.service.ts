@@ -11,7 +11,7 @@ export class AuthService {
     private readonly _tokenService: TokenService,
   ) {}
 
-  async login(request: SignInRequest) : Promise<SignInResponse> {
+  async login(request: SignInRequest): Promise<SignInResponse> {
     const credentials = await this._userRepo.findCredentials(request.login);
     if (!credentials)
       throw new UnauthorizedException('Invalid login or password');
