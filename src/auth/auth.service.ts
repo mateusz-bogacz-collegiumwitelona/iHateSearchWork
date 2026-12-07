@@ -49,4 +49,8 @@ export class AuthService {
       refreshToken: token.refreshToken,
     };
   }
+
+  async logout(refreshToken: string): Promise<void> {
+    await this._tokenService.revoke(refreshToken);
+  }
 }

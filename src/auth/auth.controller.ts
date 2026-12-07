@@ -19,6 +19,7 @@ import {
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
+  ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
   ApiUnauthorizedResponse,
@@ -96,5 +97,25 @@ export class AuthController {
     @Body() request: RefreshTokenRequest,
   ): Promise<TokenPairResponse> {
     return this._authService.refresh(request.refreshToken);
+  }
+
+  @Post('logout')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Logout user',
+    description: 'Revokes the provided refresh token',
+  })
+  @ApiNoContentResponse({
+    description: 'User logged out successfully',
+  })
+  @ApiUnauthorizedResponse({
+    description: 'Missing or invalid JWT token',
+  })
+  @ApiBadRequestResponse({
+    description: 'Invalid request body (Zod)',
+  })
+  async logout(@Body() request: RefreshTokenRequest): Promise<void> {
+    await this._authService.logout(request.refreshToken);
   }
 }
